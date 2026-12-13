@@ -19,44 +19,42 @@
       margin-bottom: 20px;
     }
 
-    .contact-item img {
-      width: 28px;
-      height: 28px;
-    }
+    .contact-item .icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background-color: var(--fg);
+  -webkit-mask: var(--icon) no-repeat center / contain;
+          mask: var(--icon) no-repeat center / contain;
+}
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="{{ url_for('home') }}">Home</a>
-    <a href="{{ url_for('about') }}">About</a>
-    <a href="{{ url_for('projects') }}">Projects</a>
-    <a href="{{ url_for('contacts') }}">Contacts</a>
-    <button id="theme-toggle">Theme</button>
-  </nav>
+  {% include 'nav.html' %}
 
   <main>
     <h1>Contacts</h1>
       <p>Find me here:</p>
     <div class="contact-item">
-      <img src="https://cdn.simpleicons.org/telegram/cecac9" alt="Telegram">
-      <a href="https://t.me/noble_neon">t.me/noble_neon</a> Telegram
-    </div>
+  <span class="icon" style="--icon: url('https://cdn.simpleicons.org/telegram')" role="img" aria-label="Telegram"></span>
+  <a href="https://t.me/noble_neon">t.me/noble_neon</a> Telegram
+  </div>
 
-    <div class="contact-item">
-      <img src="https://cdn.simpleicons.org/gmail/cecac9" alt="Email">
-      <a href="mailto:noble1neon@gmail.com">noble1neon@gmail.com</a> Email
-    </div>
+  <div class="contact-item">
+  <span class="icon" style="--icon: url('https://cdn.simpleicons.org/gmail')" role="img" aria-label="Email"></span>
+  <a href="mailto:noble1neon@gmail.com">noble1neon@gmail.com</a> Email
+  </div>
 
-    <div class="contact-item">
-      <img src="https://cdn.simpleicons.org/codeforces/cecac9" alt="Codeforces">
-      <a href="https://codeforces.com/profile/noble_neon">noble_neon</a> Codeforces
-    </div>
+  <div class="contact-item">
+  <span class="icon" style="--icon: url('https://cdn.simpleicons.org/codeforces')" role="img" aria-label="Codeforces"></span>
+  <a href="https://codeforces.com/profile/noble_neon">noble_neon</a> Codeforces
+  </div>
 
-    <div class="contact-item">
-      <img src="https://cdn.simpleicons.org/github/cecac9" alt="GitHub">
-      <a href="https://github.com/Noble-neon">Noble-neon</a> GitHub
-    </div>
+  <div class="contact-item">
+  <span class="icon" style="--icon: url('https://cdn.simpleicons.org/github')" role="img" aria-label="GitHub"></span>
+  <a href="https://github.com/Noble-neon">Noble-neon</a> GitHub
+  </div>
   </main>
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
