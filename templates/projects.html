@@ -72,57 +72,27 @@
   <a href="{{ url_for('contacts') }}">Contacts</a>
 </nav>
 
-  <main>
-    <h1>Projects</h1>
+  {% macro project_card(p) %}
+<div class="project">
+  <h3>{{ p.title }}{% if p.link %} <a href="{{ p.link }}">github</a>{% endif %}</h3>
+  {% if p.tools %}<p class="tools">Tools: {{ p.tools }}</p>{% endif %}
+  <p>{{ p.description }}</p>
+</div>
+{% endmacro %}
 
-    <!-- Section 1: what you are working on now -->
-    <h2>Currently working on:</h2>
+<main>
+  <h1>Projects</h1>
 
-    <div class="project">
-      <h3>Crypto portfolio monitor bot <a href="https://github.com/Noble-neon/first_bot_experiment"> github</a></h3>
-      <p class="tools">Tools: python, aiogram, SQL</p>
-      <p>A bot that keeps track of a crypto portfolio. Profit, Loss, Estimation,
-      Notifications and more.</p>
+  <h2>Currently working on:</h2>
+  {% for p in projects if p.current %}
+    {{ project_card(p) }}
+  {% endfor %}
 
-    </div>
-
-    <div class="project">
-      <h3>Expanding Solving Problems <a href="https://github.com/Noble-neon/solving_problems"> github </a></h3>
-      <p class="tools">Tools: python, algorithms</p>
-      <p>Adding more problems and solutions to the Solving Problems project.</p>
-    </div>
-    <!-- Section 2: finished projects -->
-    <h2>All projects:</h2>
-
-    <div class="project">
-      <h3>Solving Problems <a href="https://github.com/Noble-neon/solving_problems">github </a></h3>
-      <p class="tools">Tools: python</p>
-      <p>Gathering and solving problems from various plases: Codeforces,
-          CSES, Codewars etc</p>
-    </div>
-
-    <div class="project">
-      <h3>Alien Invasion <a href="https://github.com/Noble-neon/alien_invasion">github </a></h3>
-      <p class="tools">Tools: python pygame</p>
-      <p>A small arcade game. </p>
-    </div>
-
-    <div class="project">
-      <h3>Filter  <a href="https://github.com/Noble-neon/cs105-week-4_pointers/tree/main/filter-less"> github</a>   </h3>
-      <p class="tools">Tools: pure C</p>
-      <p>Different filters for photos.</p>
-    </div>
-
-    <div class="project">
-      <h3>Volume <a href="https://github.com/Noble-neon/cs105-week-4_pointers/tree/main/"> github</a></h3>
-      <p class="tools">Tools: pure C</p>
-      <p>Change the volume of sounds.</p>
-    </div>
-    <div class="project">
-      <h3>AND MORE</h3>
-      <p>Just not written here yet.</p>
-    </div>
-  </main>
+  <h2>All projects:</h2>
+  {% for p in projects if not p.current %}
+    {{ project_card(p) }}
+  {% endfor %}
+</main>
 
 </body>
 </html>
