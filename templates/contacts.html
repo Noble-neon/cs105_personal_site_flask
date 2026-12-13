@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contacts</title>
+  <style>
+    body {
+      font-family: "JetBrains Mono", monospace;
+      margin: 0;
+      background-color: #4c576d;
+      color: #cecac9;
+    }
+
+    /* The links: float puts them on the right side */
+    nav {
+      float: right;
+      width: 80px;
+      padding: 20px;
+      margin-right: 40px;
+      text-align: right;
+      border-left: 4px solid #cecac9;  /* the vertical line on the left of the links */
+      height: 100vh;
+    }
+
+    a {
+      color: #cecac9;
+    }
+
+    /* Each link goes on its own line */
+    nav a {
+      display: block;
+      margin-bottom: 15px;
+      color: #cecac9;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Your text: limited width, auto margins center it */
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* One contact = icon + link on one line */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .contact-item img {
+      width: 28px;
+      height: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="#about">About</a>
+    <a href="{{ url_for('projects') }}">Projects</a>
+    <a href="{{ url_for('contacts') }}">Contacts</a>
+  </nav>
+
+  <main>
+    <h1>Contacts</h1>
+      <p>Find me here:</p>
+    <div class="contact-item">
+      <img src="https://cdn.simpleicons.org/telegram/cecac9" alt="Telegram">
+      <a href="https://t.me/noble_neon">t.me/noble_neon</a> Telegram
+    </div>
+
+    <div class="contact-item">
+      <img src="https://cdn.simpleicons.org/gmail/cecac9" alt="Email">
+      <a href="mailto:noble1neon@gmail.com">noble1neon@gmail.com</a> Email
+    </div>
+
+    <div class="contact-item">
+      <img src="https://cdn.simpleicons.org/codeforces/cecac9" alt="Codeforces">
+      <a href="https://codeforces.com/profile/noble_neon">noble_neon</a> Codeforces
+    </div>
+
+    <div class="contact-item">
+      <img src="https://cdn.simpleicons.org/github/cecac9" alt="GitHub">
+      <a href="https://github.com/Noble-neon">Noble-neon</a> GitHub
+    </div>
+  </main>
+
+</body>
+</html>
