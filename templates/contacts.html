@@ -2,42 +2,9 @@
 <html>
 <head>
   <title>Contacts</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <style>
-    body {
-      font-family: "JetBrains Mono", monospace;
-      margin: 0;
-      background-color: #4c576d;
-      color: #cecac9;
-    }
-
-    /* The links: float puts them on the right side */
-    nav {
-      float: right;
-      width: 80px;
-      padding: 20px;
-      margin-right: 40px;
-      text-align: right;
-      border-left: 4px solid #cecac9;  /* the vertical line on the left of the links */
-      height: 100vh;
-    }
-
-    a {
-      color: #cecac9;
-    }
-
-    /* Each link goes on its own line */
-    nav a {
-      display: block;
-      margin-bottom: 15px;
-      color: #cecac9;
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    /* Your text: limited width, auto margins center it */
+    /*  limited width, auto margins center it */
     main {
       max-width: 600px;
       margin: 0 auto;
