@@ -1,0 +1,54 @@
+name: Deploy to PythonAnywhere
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Upload main.py and reload web app
+        env:
+          PA_USERNAME: ${{ secrets.PA_USERNAME }}
+          PA_API_TOKEN: ${{ secrets.PA_API_TOKEN }}
+          PA_DOMAIN: ${{ secrets.PA_DOMAIN }}
+        run: |
+          python3 - <<'EOF'
+          import os
+          import urllib.request
+
+          username = os.environ["PA_USERNAME"]
+          token = os.environ["PA_API_TOKEN"]
+          domain = os.environ["PA_DOMAIN"]
+          host = "www.pythonanywhere.com"
+
+          # 1. Upload main.py to /home/<username>/mysite/main.py
+          upload_url = f"https://{host}/api/v0/user/{username}/files/path/home/{username}/mysite/main.py"
+          boundary = "----PythonAnywhereUploadBoundary"
+          with open("main.py", "rb") as f:
+              file_bytes = f.read()
+
+          body = (
+              f"--{boundary}\r\n"
+              f'Content-Disposition: form-data; name="content"; filename="main.py"\r\n'
+              f"Content-Type: application/octet-stream\r\n\r\n"
+          ).encode("utf-8") + file_bytes + f"\r\n--{boundary}--\r\n".encode("utf-8")
+
+          req = urllib.request.Request(upload_url, data=body, method="POST")
+          req.add_header("Authorization", f"Token {token}")
+          req.add_header("Content-Type", f"multipart/form-data; boundary={boundary}")
+          with urllib.request.urlopen(req) as resp:
+              print("Upload status:", resp.status)
+
+          # 2. Reload the PythonAnywhere web app
+          reload_url = f"https://{host}/api/v0/user/{username}/webapps/{domain}/reload/"
+          reload_req = urllib.request.Request(reload_url, data=b"", method="POST")
+          reload_req.add_header("Authorization", f"Token {token}")
+          with urllib.request.urlopen(reload_req) as resp:
+              print("Reload status:", resp.status)
+          EOF
