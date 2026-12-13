@@ -1,21 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Home</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
-            text-align: center;
-            padding-top: 60px;
-        }
-        h1 {
-            color: #1f2937;
-        }
-    </style>
+  <title>My Page</title>
+  <style>
+    body {
+      font-family: "JetBrains Mono", monospace;
+      margin: 0;
+      background-color: #cecac9;
+      color: #4c576d;
+    }
+
+    /* The links: float puts them on the right side */
+    nav {
+      float: right;
+      width: 80px;
+      padding: 20px;
+      margin-right: 40px;
+      text-align: right;
+      border-left: 4px solid #4c576d;  /* the vertical line on the left of the links */
+      height: 100vh;
+
+    }
+
+    /* Each link goes on its own line */
+    nav a {
+      display: block;
+      margin-bottom: 15px;
+      color: #4c576d;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Your text: limited width, auto margins center it */
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+  </style>
 </head>
 <body>
-    <h1>Hello, from github, automatic deploy!!!</h1>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#about">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="#contacts">Contacts</a>
+  </nav>
+
+  <main>
+    <h1>Home</h1>
+    <h2>About me in 30 seconds:</h2>
+    <p>Hello there sailor! I am Sadullo Muminov, a freshman Computer Science student currently at <a href="https://dii.tj">
+      DII</a>, Tajikistan.
+      I am a lifelong learner passionate about technology and science,
+      I enjoy exploring new ideas and tackling challenging problems.  Beyond technology,
+      I'm driven by my ambition and curiosity, that is the desire to gather all the knowledge that I  can and turn it
+      into something meaningful.
+    </p>
+    <p> As for now I am focused on competitive programming
+      (<a href="https://codeforces.com/profile/noble_neon">codeforces account</a>)
+      (<a href="https://github.com/Noble-neon/solving_problems"> solving problems repo</a>)
+    and building different interesting <a href="./projects">things </a>, while also doing my coursework. Beyond this,
+      I explore quantitive trading and crypto and I am interested in reading classics and gaming.
+    </p>
+
+  </main>
+
 </body>
 </html>

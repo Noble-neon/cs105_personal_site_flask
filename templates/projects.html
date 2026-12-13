@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Projects</title>
+  <style>
+    body {
+      font-family: "Times New Roman", monospace;
+      margin: 0;
+      background-color: #cecac9;
+      color: #4c576d;
+    }
+
+    /* The links on the right side */
+    nav {
+      float: right;
+      width: 150px;
+      padding: 20px;
+      margin-right: 40px;
+      text-align: right;
+      border-left: 4px solid black;
+      height: 100vh;
+    }
+
+    nav a {
+      display: block;
+      margin-bottom: 15px;
+      color: #4c576d;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Your text: limited width, auto margins center it */
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* One project = one block with a thin line under it */
+    .project {
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #4c576d;
+    }
+
+    .project h3 {
+      margin-bottom: 5px;
+    }
+
+    /* The small line under the title (tools used) */
+    .tools {
+      font-size: 14px;
+      margin-top: 0;
+      opacity: 0.7;  /* makes it look lighter */
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#about">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="#contacts">Contacts</a>
+  </nav>
+
+  <main>
+    <h1>Projects</h1>
+
+    <!-- Section 1: what you are working on now -->
+    <h2>Currently working on:</h2>
+
+    <div class="project">
+      <h3>Crypto portfolio monitor bot <a href="https://github.com/Noble-neon/first_bot_experiment"> github</a></h3>
+      <p class="tools">Tools: python, aiogram, SQL</p>
+      <p>A bot that keeps track of a crypto portfolio. Profit, Loss, Estimation,
+      Notifications and more.</p>
+
+    </div>
+
+    <div class="project">
+      <h3>Expanding Solving Problems <a href="https://github.com/Noble-neon/solving_problems"> github </a></h3>
+      <p class="tools">Tools: python, algorithms</p>
+      <p>Adding more problems and solutions to the Solving Problems project.</p>
+    </div>
+    <!-- Section 2: finished projects -->
+    <h2>All projects:</h2>
+
+    <div class="project">
+      <h3>Solving Problems <a href="https://github.com/Noble-neon/solving_problems">github </a></h3>
+      <p class="tools">Tools: python</p>
+      <p>Gathering and solving problems from various plases: Codeforces,
+          CSES, Codewars etc</p>
+    </div>
+
+    <div class="project">
+      <h3>Alien Invasion <a href="https://github.com/Noble-neon/alien_invasion">github </a></h3>
+      <p class="tools">Tools: python pygame</p>
+      <p>A small arcade game. </p>
+    </div>
+
+    <div class="project">
+      <h3>Filter  <a href="https://github.com/Noble-neon/cs105-week-4_pointers/tree/main/filter-less"> github</a>   </h3>
+      <p class="tools">Tools: pure C</p>
+      <p>Different filters for photos.</p>
+    </div>
+
+    <div class="project">
+      <h3>Volume <a href="https://github.com/Noble-neon/cs105-week-4_pointers/tree/main/"> github</a></h3>
+      <p class="tools">Tools: pure C</p>
+      <p>Change the volume of sounds.</p>
+    </div>
+    <div class="project">
+      <h3>AND MORE</h3>
+      <p>Just not written here.</p>
+    </div>
+  </main>
+
+</body>
+</html>
