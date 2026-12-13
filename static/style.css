@@ -1,8 +1,18 @@
+:root {
+  --bg: #4c576d;
+  --fg: #cecac9;
+}
+
+[data-theme="light"] {
+  --bg: #cecac9;
+  --fg: #4c576d;
+}
+
 body {
   font-family: "JetBrains Mono", monospace;
   margin: 0;
-  background-color: #4c576d;
-  color: #cecac9;
+  background-color: var(--bg);
+  color:  var(--fg);
 }
 
 /* The links: float puts them on the right side */
@@ -12,18 +22,18 @@ nav {
   padding: 20px;
   margin-right: 40px;
   text-align: right;
-  border-left: 4px solid #cecac9;
+  border-left: 4px solid  var(--fg);
   height: 100vh;
 }
 
 a {
-  color: #cecac9;
+  color:  var(--fg);
 }
 
 nav a {
   display: block;
   margin-bottom: 15px;
-  color: #cecac9;
+  color:  var(--fg);
   text-decoration: none;
 }
 
@@ -42,7 +52,7 @@ main {
 .project {
   padding-bottom: 20px;
   margin-bottom: 20px;
-  border-bottom: 1px solid #cecac9;
+  border-bottom: 1px solid  var(--fg);
 }
 
 .project h3 {

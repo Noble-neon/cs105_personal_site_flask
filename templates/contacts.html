@@ -32,6 +32,7 @@
     <a href="{{ url_for('about') }}">About</a>
     <a href="{{ url_for('projects') }}">Projects</a>
     <a href="{{ url_for('contacts') }}">Contacts</a>
+    <button id="theme-toggle">Theme</button>
   </nav>
 
   <main>
@@ -57,6 +58,6 @@
       <a href="https://github.com/Noble-neon">Noble-neon</a> GitHub
     </div>
   </main>
-
+<script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

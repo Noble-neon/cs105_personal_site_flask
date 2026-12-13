@@ -11,6 +11,7 @@
     <a href="{{ url_for('about') }}">About</a>
     <a href="{{ url_for('projects') }}">Projects</a>
     <a href="{{ url_for('contacts') }}">Contacts</a>
+    <button id="theme-toggle">Theme</button>
   </nav>
 
   <main>
@@ -28,6 +29,6 @@
     <!-- Your text goes here -->
     <p>Text coming soon.</p>
   </main>
-
+<script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
